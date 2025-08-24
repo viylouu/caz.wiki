@@ -38,7 +38,7 @@ Heres an example:
 ```caz
 #imp <dir::file>
 ```
-This will load the file at the path relative to the current file location.
+This will load the file at the path relative to the project directory (or where you run the build command).
 
 So lets say you have this structure
 ```
