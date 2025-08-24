@@ -42,9 +42,9 @@ This will load the file at the path relative to the current file location.
 
 So lets say you have this structure
 ```
-main.caz
-/foo
-    bar.caz
+├── main.caz
+├── foo
+│   ├── bar.caz
 ```
 "How can we access the contents of `bar.caz` in `main.caz`?" you might be asking
 It's simple!
