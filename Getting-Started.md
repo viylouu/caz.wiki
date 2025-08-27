@@ -75,22 +75,32 @@ hello::fizz_buzz()
 ## Package Structure
 In caz, the package structure (the thing in import/libraries) is a little... odd  
 Overall, heres how it looks:  
-```
+```caz
 #imp <std::io>
-// imports the package at the location relative to the language directory
-// std is a folder, io is a file (.caz)
-// you can import all of std aswell
+```
+Imports the package at the location relative to the language directory  
+`std` is a folder, `io` is a file (.caz)  
+
+You can import all of std aswell  
+```caz
 #imp <std::*>
-// the star means all
-// you can also import all of the language packages, though this is not reccomende
+```
+The star means all  
+
+You can also import all of the language packages, though this is not recommended  
+```caz
 #imp <*>
+```
 
+```caz
 #lib <foo::bar>
-// imports the package at the location relative to the project directory, or where you run the build command
-// same stuff goes for #lib as #imp
+```
+Imports the package at the location relative to the project directory, or where you run the build command  
+Same stuff goes for #lib as #imp  
 
-// these preprocessors are known as "package preprocs"
-// all the package preprocs have the same structure in treesitter
+These preprocessors are known as "package preprocs"  
+All the package preprocs have the same structure in treesitter  
+```javascript
 preproc_pkg: $ => seq(
   choice($.package_imp, $.package_lib), // #imp or #lib
   '<',
