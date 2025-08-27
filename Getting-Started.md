@@ -9,8 +9,9 @@ Here's an example of importing the input/output library
 #lib <std::io>
 ```
 
-The **#** indicates that this "function" will be called before the program is compiled
-This goes for anythng that is prefixed with **#**
+The **#** indicates that this "function" will be "called" at compile time  
+> This is also known as a "Preprocessor"  
+This goes for anything that is prefixed with **#**
 
 With the io library, we can use certain functions from that library as such
 ```cas
@@ -27,13 +28,22 @@ Doing so looks like this
 #use io
 
 println()
+```  
+
+If you dont want to do that (or cant) you can instead alias the package  
+which means you type *x* instead of *y*  
+```caz
+#lib <std::io> as hello
+
+hello::println("hello world!")
 ```
+Internally, this replaces all instances of `hello` with `std::io` at compile time
 
 ## Imports
 In caz, you can also do something similar to libraries, just with your own code!  
 
-Since libraries are only for language defined things, you cant use your code in that func  
-However, you *can* import your own code, just with a different func
+Since libraries are only for language defined things, you cant use your code in that preproc  
+However, you *can* import your own code, just with a different preproc  
 Heres an example:
 ```caz
 #imp <dir::file>
@@ -54,3 +64,41 @@ It's simple!
 bar::fizz_buzz()
 ```
 This will call the function "fizz_buzz" from `bar.caz`
+
+You can also alias this!  
+```caz
+#imp <foo::bar> as hello
+
+hello::fizz_buzz()
+```
+
+## Package Structure
+In caz, the package structure (the thing in import/libraries) is a little... odd  
+Overall, heres how it looks:  
+```
+#imp <std::io>
+// imports the package at the location relative to the language directory
+// std is a folder, io is a file (.caz)
+// you can import all of std aswell
+#imp <std::*>
+// the star means all
+// you can also import all of the language packages, though this is not reccomende
+#imp <*>
+
+#lib <foo::bar>
+// imports the package at the location relative to the project directory, or where you run the build command
+// same stuff goes for #lib as #imp
+
+// these preprocessors are known as "package preprocs"
+// all the package preprocs have the same structure in treesitter
+preproc_pkg: $ => seq(
+  choice($.package_imp, $.package_lib), // #imp or #lib
+  '<',
+  $.resolve, // package
+  '>',
+  optional(seq(
+    'as',
+    $.ident // identifier
+  ))
+)
+```
