@@ -1,5 +1,15 @@
 This section is dedicated to the fundamentals of the caz language
 
+# Hello World
+A hello world program in caz looks like this:  
+```caz
+#lib <std::io>
+
+main :~ (args: []str) {
+    io::println("hello world!")
+}
+```
+
 # Preprocessors
 ## Libraries
 In caz, we provide you with a couple of libraries to use at your disposal
