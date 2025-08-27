@@ -11,8 +11,7 @@ Here's an example of importing the input/output library
 
 The **#** indicates that this "function" will be "called" at compile time  
 > This is also known as a "Preprocessor"  
-
-This goes for anything that is prefixed with **#**
+> This goes for anything that is prefixed with **#**
 
 With the io library, we can use certain functions from that library as such
 ```cas
