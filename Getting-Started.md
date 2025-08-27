@@ -11,6 +11,8 @@ main :~ (args: []str) {
 ```
 
 # Preprocessors
+This section contains all of the preprocessors available in caz  
+
 ## Libraries
 In caz, we provide you with a couple of libraries to use at your disposal
 
