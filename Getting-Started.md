@@ -1,4 +1,4 @@
-This section is dedicated to the fundamentals of the caz language
+This page is dedicated to the fundamentals of the caz language
 
 # Hello World
 A hello world program in caz looks like this:  
