@@ -1,6 +1,6 @@
 This section is dedicated to the fundamentals of the caz language
 
-# PREPROCESSORS
+# Preprocessors
 ## Libraries
 In caz, we provide you with a couple of libraries to use at your disposal
 
