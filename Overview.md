@@ -115,3 +115,44 @@ preproc_pkg: $ => seq(
   ))
 )
 ```
+
+## Externals
+Externals are functions defined by packages not in the current directory  
+These can be dynamic/static libraries, or just utilities provided by the os  
+You can get them by using the `#extern` preproc  
+Heres a snipped provided by std::io
+```caz
+#extern puts :~ (val: str) >> i32
+println :~ (val: str) { puts(val) }
+```
+This takes the `puts` utility and uses it to print to the console!  
+
+Heres a snipped from the treesitter for #extern
+```javascript
+preproc_extern: $ => seq(
+  '#extern',
+  $.ident, // identifier
+  $.const_decl, // ":~" or ": type ~"
+  $.decl_param_list, // function parameter list
+  optional(seq(
+    '>>',
+    $._type
+  )),
+)
+```
+
+## Loading Files
+You can bake file data into an application by using the `#load` preproc  
+This is similar to how odin does it, just not exactly  
+```caz
+data := #load("path relative to project root", output_type)
+```
+At compile time, every instance of `#load` gets replaced by the file data.  
+
+Heres a snippet from the treesitter  
+```javascript
+preproc_load: $ => seq(
+  '#load',
+  $.param_list // "( parameters )"
+)
+```
