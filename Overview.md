@@ -22,7 +22,7 @@ With the io library, we can use certain functions from that library as such
 
 io::println()
 ```
-If wanted, you can set the io library to be avalible to use within the file scope without typing "io::"
+If wanted, you can set the io library to be available to use within the file scope without typing "io::"
 
 Doing so looks like this
 ```caz
@@ -73,6 +73,16 @@ You can also alias this!
 #imp <foo::bar> as hello
 
 hello::fizz_buzz()
+```
+
+You can also use `#use` with `#imp`  
+This goes for all package preprocs  
+```caz
+#imp <foo::bar>
+
+#use bar
+
+fizz_buzz()
 ```
 
 ## Package Structure
