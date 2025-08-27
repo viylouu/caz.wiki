@@ -8,7 +8,7 @@ In caz, we provide you with a couple of libraries to use at your disposal
 
 Here's an example of importing the input/output library
 
-```cas
+```caz
 #lib <std::io>
 ```
 
@@ -17,7 +17,7 @@ The **#** indicates that this "function" will be "called" at compile time
 > This goes for anything that is prefixed with **#**
 
 With the io library, we can use certain functions from that library as such
-```cas
+```caz
 #lib <std::io>
 
 io::println()
@@ -25,7 +25,7 @@ io::println()
 If wanted, you can set the io library to be avalible to use within the file scope without typing "io::"
 
 Doing so looks like this
-```cas
+```caz
 #lib <std::io>
 
 #use io
@@ -127,7 +127,7 @@ println :~ (val: str) { puts(val) }
 ```
 This takes the `puts` utility and uses it to print to the console!  
 
-Heres a snipped from the treesitter for #extern
+Heres a snippet from the treesitter for #extern
 ```javascript
 preproc_extern: $ => seq(
   '#extern',
