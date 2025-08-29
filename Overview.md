@@ -59,7 +59,7 @@ So lets say you have this structure
 └── foo
     └── bar.caz
 ```
-"How can we access the contents of `bar.caz` in `main.caz`?" you might be asking
+"How can we access the contents of `bar.caz` in `main.caz`?" you might be asking  
 It's simple!
 ```caz
 #imp <foo::bar>
@@ -118,13 +118,23 @@ preproc_pkg: $ => seq(
   choice($.package_imp, $.package_lib), // #imp or #lib
   '<',
   $.resolve, // package
-  optional(seq('::', '*')),
   '>',
   optional(seq(
     'as',
     $.ident // identifier
   ))
 )
+```
+
+where resolve is  
+```javascript
+resolve: $ => prec.right(seq(
+  $.ident,
+  repeat(seq('::', $.ident)),
+  optional($.resolve_all)
+)),
+
+resolve_all: $ => seq('::', '*')
 ```
 
 ## Externals
