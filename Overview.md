@@ -118,6 +118,7 @@ preproc_pkg: $ => seq(
   choice($.package_imp, $.package_lib), // #imp or #lib
   '<',
   $.resolve, // package
+  optional(seq('::', '*')),
   '>',
   optional(seq(
     'as',
