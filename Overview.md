@@ -177,3 +177,18 @@ preproc_load: $ => seq(
   $.param_list // "( parameters )"
 )
 ```
+
+## Defers
+Defers are basically just the way odin does it, just as a preprocessor  
+At compile time, it copies all of the statements to the end of every possible program quit (assert, return, etc.)  
+```caz
+#defer io::println("bye world")
+#defer io::println("i am not* a robot")
+io::println("hello world")
+```
+outputs:
+```
+hello world
+i am not* a robot
+bye world
+```
